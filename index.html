@@ -7,7 +7,7 @@
 <title>Vrijdagavond gemengd 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf7,#16110e);--panel:light-dark(#fff,#1f1814);--ink:light-dark(#22160f,#f4ece6);--soft:light-dark(#735f53,#b9a89c);
@@ -123,6 +123,40 @@ footer{color:var(--soft);font-size:13px;padding-block:32px 40px}
 }
 @media(prefers-reduced-motion:no-preference){.seg button,.cell,.slot{transition:background-color .18s cubic-bezier(.16,1,.3,1),color .18s}}
 </style>
+<style>/* design: Matchday */
+.btn,.btn:hover,.is-next .date,.tm .t,.pick button[aria-pressed=true]{color:var(--on)}
+.is-next .date span{color:var(--on);opacity:.8}.pick button{font-family:inherit}
+.btn.ghost,.btn.ghost:hover{color:var(--ink)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230e1433' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")}
+:root{--bg:light-dark(#fff8e7,#0e1433);--panel:light-dark(#fff,#161e45);--ink:light-dark(#0e1433,#fff8e7);--soft:light-dark(#474e72,#b9bfdd);--line:light-dark(#0e1433,#4a5590);
+--clay:light-dark(#1e3fd8,#ffd60a);--clay-d:light-dark(#152fa8,#ffe352);--tint:light-dark(#ffe9a8,#222b5c);--ball:#ffd60a;--ball-ink:#0e1433;--on:light-dark(#fff,#0e1433);--pop:light-dark(#0e1433,#000)}
+body{font-family:"Source Sans 3",system-ui,sans-serif}
+h1,h2,.date b,.lbl,thead th b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:clamp(68px,11vw,132px);line-height:.86}
+h2{font-size:46px;line-height:1}
+.lbl{font-size:24px;line-height:1}
+.date b{font-size:36px}
+header{background:#1e3fd8;color:#fff;border-bottom:3px solid #0e1433}
+header p{color:#fff}
+.next{background:#ffd60a;color:#0e1433;border:2.5px solid #0e1433;box-shadow:5px 5px 0 #0e1433;border-radius:4px}
+.next strong{color:#0e1433}
+.next .tag{background:#0e1433;color:#ffd60a}
+.date,.scroll,.seg,select,input,.btn,.edit{border-width:2.5px;border-color:var(--line);border-radius:6px;box-shadow:4px 4px 0 var(--pop)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pop)}
+ol,li.day{border-width:2.5px;border-color:var(--line)}
+li.day.is-next{background:var(--tint)}
+.chip{border-width:2px}
+@media(prefers-color-scheme:dark){select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffd60a' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")}}
+.blocks{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:12px;aspect-ratio:1;max-width:360px;justify-self:center;width:100%}
+@media(max-width:760px){.blocks{max-width:220px;justify-self:start;gap:9px}.blocks>*{box-shadow:4px 4px 0 #0e1433}}
+.blocks>*{border:3px solid #0e1433;box-shadow:6px 6px 0 #0e1433;display:grid;place-items:center;font:400 clamp(40px,7vw,64px)/1 "Bebas Neue",sans-serif}
+.blocks .ball{background:#ffd60a;border-radius:50%;grid-column:2/4;grid-row:1/3}
+.blocks .a{background:#fff;color:#0e1433}
+.blocks .b{background:#ff5a8a;color:#0e1433}
+.blocks .x{background:#0e1433;color:#ffd60a;grid-column:1/3;grid-row:3}
+.blocks .a{grid-area:1/1}.blocks .b{grid-area:2/1}.blocks .y{grid-area:3/3}
+.blocks .y{background:#fff8e7;color:#0e1433}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -131,21 +165,7 @@ footer{color:var(--soft);font-size:13px;padding-block:32px 40px}
   <p>Voorjaarscompetitie 2027 met twee teams: vijf speelavonden en drie inhaaldagen. Geef per avond aan of je kunt, dan stelt de pagina per team een opstelling van twee heren en twee dames voor.</p>
   <div class="next" id="next"></div>
  </div>
- <svg class="court" viewBox="0 0 360 200" role="img" aria-label="Tennisbaan van bovenaf met een bal">
-  <rect width="360" height="200" rx="10" fill="#b2461f"/>
-  <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".92">
-   <rect x="22" y="22" width="316" height="156"/>
-   <line x1="22" y1="42" x2="338" y2="42"/><line x1="22" y1="158" x2="338" y2="158"/>
-   <line x1="100" y1="42" x2="100" y2="158"/><line x1="260" y1="42" x2="260" y2="158"/>
-   <line x1="100" y1="100" x2="260" y2="100"/>
-   <line x1="22" y1="100" x2="30" y2="100"/><line x1="330" y1="100" x2="338" y2="100"/>
-  </g>
-  <line x1="180" y1="12" x2="180" y2="188" stroke="#fff" stroke-width="5"/>
-  <line x1="180" y1="12" x2="180" y2="188" stroke="#2a1a12" stroke-width="1.5" stroke-dasharray="2 3" opacity=".5"/>
-  <ellipse cx="243" cy="133" rx="9" ry="4" fill="#5a1f09" opacity=".35"/>
-  <circle cx="236" cy="122" r="9" fill="#d9ec3c"/>
-  <path d="M228.5 117.5c4 1.5 6.5 5.5 6 10M243.5 117c-3.5 2-5 6-4 10.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
- </svg>
+ <div class="blocks" aria-hidden="true"><span class="a">A</span><span class="ball"></span><span class="b">B</span><span class="x">2+2</span><span class="y">5</span></div>
 </div></header>
 
 <main class="wrap">
