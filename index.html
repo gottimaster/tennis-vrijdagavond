@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vrijdagavond gemengd 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf7,#16110e);--panel:light-dark(#fff,#1f1814);--ink:light-dark(#22160f,#f4ece6);--soft:light-dark(#735f53,#b9a89c);
+--line:light-dark(#efdfd5,#33261f);--clay:#c24e27;--clay-d:#9e3c1c;--tint:light-dark(#fcefe8,#2a1b14);
+--ball:#d9ec3c;--ball-ink:#2c3300;--ok:light-dark(#17803d,#4fcf80);--may:light-dark(#9a6500,#f2c24e);--no:light-dark(#b4271d,#ff8c80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--ball);color:var(--ball-ink)}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{background:var(--clay);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:44px 40px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.04;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0;max-width:46ch;color:#fff;font-size:17px}
+.next{margin-top:24px;display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--clay-d);border-radius:14px;padding:12px 16px;color:#fde6db}
+.next strong{color:#fff;font-weight:600}
+.next .tag{background:var(--ball);color:var(--ball-ink);border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px}
+.court{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(80,20,0,.35))}
+
+main section{padding-block:36px 8px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 20px;color:var(--soft)}
+#msg{margin:20px 0 0;padding:12px 16px;border-radius:12px;background:var(--tint);color:var(--ink)}
+#msg:empty{display:none}
+
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.who label{font-weight:600}
+select,input,.btn{font:inherit;font-size:16px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px}
+select{padding-inline-end:36px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c24e27' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input::placeholder{color:var(--soft)}
+.btn{background:var(--clay);border-color:var(--clay);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--clay-d);border-color:var(--clay-d)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--clay);background:transparent}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+form input{flex:1 1 200px;max-width:300px}
+form[hidden]{display:none}
+
+ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+li.day{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--line)}
+li.day.is-next{background:var(--tint);margin-inline:-20px;padding-inline:20px;border-radius:0}
+.date{display:grid;justify-items:center;line-height:1.05;border-radius:14px;padding:8px 0;background:var(--panel);border:1.5px solid var(--line)}
+.date b{font-size:26px;font-weight:800}
+.date span{font-size:13px;color:var(--soft)}
+.is-next .date{background:var(--clay);border-color:var(--clay);color:#fff}
+.is-next .date span{color:#fde6db}
+.inh .date{border-style:dashed}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.meta .lbl{font-weight:600}
+.meta .kind{font-size:14px;color:var(--soft)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 20px;margin-top:8px;font-size:14px}
+.tm{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tm .t{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--clay);color:#fff;font-weight:800;font-size:12px;margin-inline-end:4px}
+.chip{border-radius:999px;padding:1px 9px;background:var(--panel);border:1.5px solid var(--line)}
+.chip.ja{background:var(--ball);border-color:var(--ball);color:var(--ball-ink)}
+.chip.open{border-style:dashed;color:var(--soft)}
+.chip.miss{border-color:var(--no);color:var(--no);font-weight:600}
+.inhtxt{font-size:14px;color:var(--soft);margin-top:6px}
+.wait{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:var(--tint);line-height:1.45}
+.wait:empty{display:none}
+.wait b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.acts .btn{height:36px;font-size:14px;padding:0 12px}
+.badge{font-size:13px;font-weight:600;color:var(--clay);background:var(--tint);border-radius:999px;padding:2px 10px}
+.edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 24px;margin-top:12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}
+.edit div{display:flex;justify-content:space-between;align-items:center;gap:10px;line-height:1.3}
+.edit small{display:block;color:var(--soft);font-size:13px}
+.pick{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+.pick button{min-width:44px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--soft);font:600 14px Figtree,sans-serif;cursor:pointer;padding:0 8px}
+.pick button:hover{background:var(--tint);color:var(--ink)}
+.pick button[aria-pressed=true]{background:var(--clay);color:#fff}
+.pick button[aria-pressed=true].off{background:var(--line);color:var(--ink)}
+
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:14px;padding:3px;gap:3px;background:var(--panel)}
+.seg button{width:44px;height:44px;border:0;border-radius:11px;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.seg button:hover{background:var(--tint);color:var(--ink)}
+.seg button[aria-pressed=true].ja{background:var(--ok);color:#fff}
+.seg button[aria-pressed=true].misschien{background:var(--may);color:#fff}
+.seg button[aria-pressed=true].nee{background:var(--no);color:#fff}
+.seg[aria-disabled=true]{opacity:.4;pointer-events:none}
+
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);scrollbar-color:var(--line) transparent}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;text-align:center;border-bottom:1.5px solid var(--line);white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+thead th{font-weight:600;font-size:14px;color:var(--soft)}
+thead th b{display:block;color:var(--ink);font-size:15px}
+th:first-child{text-align:start;position:sticky;left:0;background:var(--panel);z-index:1;padding-inline:16px 10px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+tbody th{font-weight:500}
+.cell{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;display:inline-grid;place-items:center;cursor:pointer;color:var(--soft)}
+.cell:hover{border-color:var(--soft)}
+.cell.ja{background:var(--ok);border-color:var(--ok);color:#fff}
+.cell.misschien{border-color:var(--may);color:var(--may)}
+.cell.nee{border-color:var(--no);color:var(--no)}
+.cell svg.i{width:16px;height:16px}
+.g{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;margin-inline-end:8px;background:var(--tint);color:var(--clay)}
+.empty{padding:28px 16px;color:var(--soft);white-space:normal;text-align:start}
+.manage{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;color:var(--soft);font-size:14px}
+.btn.del{height:40px;font-size:14px}
+.btn.del.sure{border-color:var(--no);color:var(--no)}
+footer{color:var(--soft);font-size:13px;padding-block:32px 40px}
+
+@media(max-width:760px){
+ header .wrap{grid-template-columns:1fr;gap:24px;padding-block:32px 28px}
+ .court{max-width:340px}
+ li.day{grid-template-columns:56px minmax(0,1fr);gap:8px 14px}
+ li.day .seg{grid-column:2}
+ li.day.is-next{margin-inline:-20px}
+}
+@media(prefers-reduced-motion:no-preference){.seg button,.cell,.slot{transition:background-color .18s cubic-bezier(.16,1,.3,1),color .18s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div>
+  <h1>Vrijdagavond gemengd</h1>
+  <p>Voorjaarscompetitie 2027 met twee teams: vijf speelavonden en drie inhaaldagen. Geef per avond aan of je kunt, dan stelt de pagina per team een opstelling van twee heren en twee dames voor.</p>
+  <div class="next" id="next"></div>
+ </div>
+ <svg class="court" viewBox="0 0 360 200" role="img" aria-label="Tennisbaan van bovenaf met een bal">
+  <rect width="360" height="200" rx="10" fill="#b2461f"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".92">
+   <rect x="22" y="22" width="316" height="156"/>
+   <line x1="22" y1="42" x2="338" y2="42"/><line x1="22" y1="158" x2="338" y2="158"/>
+   <line x1="100" y1="42" x2="100" y2="158"/><line x1="260" y1="42" x2="260" y2="158"/>
+   <line x1="100" y1="100" x2="260" y2="100"/>
+   <line x1="22" y1="100" x2="30" y2="100"/><line x1="330" y1="100" x2="338" y2="100"/>
+  </g>
+  <line x1="180" y1="12" x2="180" y2="188" stroke="#fff" stroke-width="5"/>
+  <line x1="180" y1="12" x2="180" y2="188" stroke="#2a1a12" stroke-width="1.5" stroke-dasharray="2 3" opacity=".5"/>
+  <ellipse cx="243" cy="133" rx="9" ry="4" fill="#5a1f09" opacity=".35"/>
+  <circle cx="236" cy="122" r="9" fill="#d9ec3c"/>
+  <path d="M228.5 117.5c4 1.5 6.5 5.5 6 10M243.5 117c-3.5 2-5 6-4 10.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+ </svg>
+</div></header>
+
+<main class="wrap">
+ <p id="msg" role="status">Gegevens laden…</p>
+
+ <section aria-labelledby="h-mij">
+  <h2 id="h-mij">Wanneer kun jij?</h2>
+  <p class="lead">Kies je naam en tik per avond aan of je kunt. Het wordt meteen opgeslagen voor iedereen. Zodra iedereen alle speelavonden heeft ingevuld, verschijnt per avond de voorgestelde opstelling: geel kan zeker, gestippeld is misschien. Het wisselduo Anouk en Mariska speelt samen en wisselt per avond van team; het andere team krijgt dan Michelle en Lotje. Bij de heren valt per team steeds een ander uit.</p>
+  <div class="who">
+   <label for="me">Ik ben</label>
+   <select id="me"></select>
+   <button class="btn ghost" id="showAdd" type="button">Ik sta er nog niet op</button>
+  </div>
+  <form id="add" hidden>
+   <input id="naam" placeholder="Je naam" maxlength="40" required aria-label="Je naam" autocomplete="given-name">
+   <select id="g" aria-label="Heer of dame"><option value="D">Dame</option><option value="H">Heer</option></select>
+   <select id="team" aria-label="Team"><option value="A">Team A</option><option value="B">Team B</option><option value="R">Wisselduo</option></select>
+   <button class="btn">Zet mij op de lijst</button>
+  </form>
+  <p id="wait" class="wait" role="status"></p>
+  <ol id="days"></ol>
+ </section>
+
+ <section aria-labelledby="h-team">
+  <h2 id="h-team">Het hele team</h2>
+  <p class="lead">Invullen voor een ander? Tik op een vakje; elke tik zet het een stap verder. De laatste kolom telt op hoeveel speelavonden iemand in de voorgestelde opstelling staat.</p>
+  <div class="scroll"><table>
+   <thead><tr id="hd"></tr></thead>
+   <tbody id="bd"></tbody>
+  </table></div>
+  <div class="manage" id="manage"></div>
+ </section>
+</main>
+<footer class="wrap">Data volgens de KNLTB-datatabel voorjaar 2027, regel "Vrijdagavond GD+8&amp;9". Kijk voor wijzigingen op tennis.nl.</footer>
+
+<script>
+{
+const DATES=[["2027-04-16","1"],["2027-04-30",""],["2027-05-06",""],["2027-05-07","2"],["2027-05-21","3"],["2027-06-04","4"],["2027-06-18","5"],["2027-06-25",""]];
+const IC={ja:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',misschien:'<path d="M9.2 9a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.7"/><path d="M12 18h.01"/>',nee:'<path d="M7 7l10 10M17 7 7 17"/>',"":'<path d="M11.5 12h1"/>'};
+const icon=v=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[v]}</svg>`;
+const OPTS=["ja","misschien","nee"],LBL={ja:"kan",misschien:"misschien",nee:"kan niet","":"nog niet ingevuld"};
+const key=d=>"d"+d.replaceAll("-","");
+const asDate=d=>{const[y,m,x]=d.split("-").map(Number);return new Date(y,m-1,x)};
+const fmt=(d,o)=>asDate(d).toLocaleDateString("nl-NL",o);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const store={get(){try{return localStorage.getItem("tennis-me")||""}catch(e){return""}},set(v){try{localStorage.setItem("tennis-me",v)}catch(e){}}};
+let db=null,players=[],me=store.get(),armed=null,overrides={},editing=null;
+
+const today=new Date();today.setHours(0,0,0,0);
+const next=DATES.find(([d])=>asDate(d)>=today&&DATES.find(x=>x[0]==d)[1]);
+$("next").innerHTML=next?`Eerstvolgende <span class="tag">speeldag ${next[1]}</span><strong>${fmt(next[0],{weekday:"long",day:"numeric",month:"long"})}</strong>`:"<strong>De competitie is voorbij.</strong>";
+$("hd").innerHTML="<th>Speler</th>"+DATES.map(([d,n])=>`<th>${n?"Speeldag "+n:"Inhaal"}<b>${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</b></th>`).join("")+"<th>Opgesteld<b>avonden</b></th>";
+
+const TO={A:0,B:1,R:2},TN={A:"A",B:"B",R:"W"};
+const sorted=()=>[...players].sort((a,b)=>TO[a.team]-TO[b.team]||a.g.localeCompare(b.g)||a.naam.localeCompare(b.naam,"nl"));
+const RK={ja:0,misschien:1,"":2};
+const rank=(p,k)=>RK[p[k]||""]??3; // 3 = kan niet
+
+// Per speelavond, in volgorde: het wisselduo (team R) gaat samen naar het team dat het duo het minst had,
+// daarna vult elk team aan tot 2H+2D, eerst met eigen spelers, dan met de rest; wie kan en minst gespeeld heeft gaat voor.
+function lineups(){
+  const played={},pairN={A:0,B:0},out={};
+  for(const[d,n] of DATES){
+    if(!n)continue;
+    const k=key(d),T={A:[],B:[]},used=new Set(),pair=players.filter(p=>p.team=="R");
+    const ov=overrides[k];
+    if(ov){for(const t of ["A","B"])T[t]=(Array.isArray(ov[t])?ov[t]:[]).map(id=>players.find(p=>p.id==id)).filter(Boolean);T.manual=true}
+    else{
+    const ok=p=>rank(p,k)<3&&!used.has(p.id);
+    const take=(t,l)=>l.forEach(p=>{T[t].push(p);used.add(p.id)});
+    if(pair.length==2&&pair.every(ok)){const t=pairN.A<=pairN.B?"A":"B";take(t,pair);pairN[t]++}
+    for(const home of [true,false])for(const g of ["D","H"])for(const t of ["A","B"]){
+      const need=2-T[t].filter(p=>p.g==g).length;
+      if(need>0)take(t,players.filter(p=>p.g==g&&ok(p)&&(!home||p.team==t)).sort((a,b)=>rank(a,k)-rank(b,k)||(played[a.id]||0)-(played[b.id]||0)||a.naam.localeCompare(b.naam,"nl")).slice(0,need));
+    }}
+    // het duo telt ook mee als de opstelling met de hand is aangepast, zodat de wissel daarna klopt
+    for(const t of ["A","B"])if(ov&&pair.length==2&&pair.every(p=>T[t].includes(p)))pairN[t]++;
+    T.A.concat(T.B).forEach(p=>played[p.id]=(played[p.id]||0)+1);
+    out[k]=T;
+  }
+  return{out,played};
+}
+let L={out:{},played:{}};
+function teamLine(t,list,k){
+  const s=[...list].sort((a,b)=>b.g.localeCompare(a.g)||a.naam.localeCompare(b.naam,"nl"));
+  const h=2-s.filter(p=>p.g=="H").length,v=2-s.filter(p=>p.g=="D").length;
+  const miss=[h>0?h+(h>1?" heren":" heer"):"",v>0?v+(v>1?" dames":" dame"):""].filter(Boolean);
+  const over=[h<0?-h+(h<-1?" heren":" heer"):"",v<0?-v+(v<-1?" dames":" dame"):""].filter(Boolean);  return `<div class="tm"><span class="t" aria-label="Team ${t}">${t}</span>${s.map(p=>{const r=rank(p,k);return `<span class="chip${r==0?" ja":" open"}" title="${esc(p.naam)}: ${LBL[p[k]||""]}">${esc(p.naam)}${r==0?"":" ?"}</span>`}).join("")}${miss.length?`<span class="chip miss">mist ${miss.join(" en ")}</span>`:""}${over.length?`<span class="chip miss">${over.join(" en ")} te veel</span>`:""}</div>`;
+}
+
+function renderMe(){
+  const list=sorted();
+  if(!list.some(p=>p.id==me))me="";
+  $("me").innerHTML=`<option value="">Kies je naam</option>`+list.map(p=>`<option value="${esc(p.id)}"${p.id==me?" selected":""}>${esc(p.naam)}</option>`).join("");
+  const p=players.find(x=>x.id==me);
+  $("days").innerHTML=DATES.map(([d,n])=>{
+    const T=L.done?L.out[key(d)]:null,no=players.filter(x=>x[key(d)]=="nee").map(x=>esc(x.naam));
+    const cur=p?p[key(d)]||"":"";
+    const nice=fmt(d,{weekday:"long",day:"numeric",month:"long"});
+    return `<li class="day${n?"":" inh"}${next&&next[0]==d?" is-next":""}">
+     <div class="date"><span>${fmt(d,{weekday:"short"})}</span><b>${asDate(d).getDate()}</b><span>${fmt(d,{month:"short"})}</span></div>
+     <div><div class="meta"><span class="lbl">${n?"Speeldag "+n:"Inhaaldag"}</span><span class="kind">${nice}</span></div>
+      ${T?`<div class="teams">${teamLine("A",T.A,key(d))}${teamLine("B",T.B,key(d))}</div>`:`<div class="inhtxt">${n?"De opstelling volgt zodra iedereen alle speelavonden heeft ingevuld.":"Alleen als een wedstrijd wordt verplaatst."}</div>`}
+      ${no.length?`<div class="inhtxt">Kan niet: ${no.join(", ")}</div>`:""}
+      ${T?`<div class="acts">${T.manual?`<span class="badge">Aangepast</span>`:""}<button type="button" class="btn ghost" data-edit="${key(d)}" id="ed-${key(d)}" aria-expanded="${editing==key(d)}">${editing==key(d)?"Klaar":"Opstelling aanpassen"}</button>${T.manual?`<button type="button" class="btn ghost" data-reset="${key(d)}" id="rs-${key(d)}">Terug naar voorstel</button>`:""}</div>`:""}
+      ${T&&editing==key(d)?`<div class="edit">${sorted().map(x=>{const cur=T.A.includes(x)?"A":T.B.includes(x)?"B":"";return `<div><span>${esc(x.naam)} <small>${x.g=="H"?"heer":"dame"} · ${LBL[x[key(d)]||""]}</small></span><span class="pick" role="group" aria-label="${esc(x.naam)} speelt in">${[["A","A"],["B","B"],["","Niet"]].map(([t,l])=>`<button type="button" class="${t?"":"off"}" data-set="${key(d)}" data-pid="${esc(x.id)}" data-t="${t}" aria-pressed="${cur==t}" id="e-${key(d)}-${esc(x.id)}-${t||"x"}">${l}</button>`).join("")}</span></div>`}).join("")}</div>`:""}
+     </div>
+     <div class="seg" role="group" aria-label="${p?"Jouw antwoord voor "+nice:"Kies eerst je naam"}"${p?"":' aria-disabled="true"'}>${OPTS.map(o=>`<button type="button" class="${o}" data-me="${key(d)}" data-v="${o}" aria-pressed="${cur==o}" aria-label="${LBL[o]}" title="${LBL[o]}" id="s-${key(d)}-${o}"${p?"":" disabled"}>${icon(o)}</button>`).join("")}</div>
+    </li>`}).join("");
+}
+
+function renderTeam(){
+  const list=sorted();
+  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"}, ${p.team=="R"?"wisselduo":"team "+p.team})"><span class="g" aria-label="${p.team=="R"?"wisselduo":"team "+p.team}">${TN[p.team]}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}" aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst. Zet jezelf erop via "Ik sta er nog niet op".</td></tr>`;
+  const p=players.find(x=>x.id==me);
+  $("manage").innerHTML=p?`Sta je hier per ongeluk dubbel op? <button class="btn ghost del${armed==p.id?" sure":""}" id="del" data-del="${esc(p.id)}" type="button">${armed==p.id?"Tik nog een keer om "+esc(p.naam)+" te verwijderen":"Verwijder "+esc(p.naam)}</button>`:"";
+}
+
+function render(){
+  const f=document.activeElement?.id;
+  // de opstelling wordt pas gemaakt als iedereen alle speelavonden heeft beantwoord (inhaaldagen tellen niet mee)
+  const todo=sorted().filter(p=>DATES.some(([d,n])=>n&&!p[key(d)]));
+  L=lineups();L.done=players.length>0&&!todo.length;
+  if(!L.done)L.played={};
+  $("wait").innerHTML=!players.length?"":todo.length?`De opstelling wordt gemaakt zodra iedereen alle vijf speelavonden heeft ingevuld. <b>Nog ${todo.length} van ${players.length}:</b> ${todo.map(p=>esc(p.naam)).join(", ")}.`:"";renderMe();renderTeam();if(f&&$(f))$(f).focus()}
+
+async function save(id,field,val){
+  const p=players.find(x=>x.id==id);if(!p||!db)return;
+  const old=p[field];p[field]=val;render();
+  try{await db.doc("spelers/"+id).update({[field]:val})}
+  catch(e){p[field]=old;render();$("msg").textContent="Opslaan is niet gelukt. Controleer je internetverbinding en probeer het opnieuw."}
+}
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.me){const p=players.find(x=>x.id==me);if(p)save(p.id,b.dataset.me,(p[b.dataset.me]||"")==b.dataset.v?"":b.dataset.v)}
+  else if(b.dataset.d){const p=players.find(x=>x.id==b.dataset.p),c=["",...OPTS];if(p)save(p.id,b.dataset.d,c[(c.indexOf(p[b.dataset.d]||"")+1)%c.length])}
+  else if(b.dataset.del){
+    const id=b.dataset.del;
+    if(armed!=id){armed=id;render();setTimeout(()=>{if(armed==id){armed=null;render()}},5000);return}
+    armed=null;
+    try{await db.doc("spelers/"+id).delete();me="";store.set("")}catch(err){$("msg").textContent="Verwijderen is niet gelukt."}
+  }
+  else if(b.id=="showAdd"){$("add").hidden=false;$("naam").focus()}
+  else if(b.dataset.edit){editing=editing==b.dataset.edit?null:b.dataset.edit;render()}
+  else if(b.dataset.set!==undefined&&db){
+    const k=b.dataset.set,T=L.out[k],ids=t=>T[t].map(p=>p.id).filter(id=>id!=b.dataset.pid);
+    const nv={A:ids("A"),B:ids("B")};if(b.dataset.t)nv[b.dataset.t].push(b.dataset.pid);
+    const old=overrides[k];overrides[k]=nv;render();
+    try{await db.doc("opstelling/"+k).set(nv)}catch(err){if(old)overrides[k]=old;else delete overrides[k];render();$("msg").textContent="Opstelling opslaan is niet gelukt. Probeer het opnieuw."}
+  }
+  else if(b.dataset.reset&&db){
+    const k=b.dataset.reset,old=overrides[k];delete overrides[k];render();
+    try{await db.doc("opstelling/"+k).delete()}catch(err){overrides[k]=old;render();$("msg").textContent="Terugzetten is niet gelukt."}
+  }
+});
+$("me").addEventListener("change",e=>{me=e.target.value;store.set(me);armed=null;render()});
+$("add").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const naam=$("naam").value.trim();if(!naam)return;
+  if(!db){$("msg").textContent="Even wachten tot de gegevens geladen zijn.";return}
+  const id=crypto.randomUUID();
+  try{await db.doc("spelers/"+id).set({naam,g:$("g").value,team:$("team").value});me=id;store.set(id);$("naam").value="";$("add").hidden=true;render()}
+  catch(err){$("msg").textContent="Toevoegen is niet gelukt. Controleer je internetverbinding en probeer het opnieuw."}
+});
+
+// Opslag in Supabase: één tabel "docs" met (coll, id, data); zie het setup-script.
+const SB_URL="https://iculwdobjccbfxjjxkxr.supabase.co",SB_KEY="sb_publishable_fiCJdEMUR69sPRJv3gquPg_lQTJB5Mi";
+const api=(p,o={})=>fetch(SB_URL+"/rest/v1/"+p,{...o,headers:{apikey:SB_KEY,"Content-Type":"application/json",...o.headers}}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status)});
+const split=path=>{const[c,...i]=path.split("/");return[c,i.join("/")]};
+const q=(c,i)=>`docs?coll=eq.${encodeURIComponent(c)}&id=eq.${encodeURIComponent(i)}`;
+db={doc:path=>{const[c,i]=split(path);return{
+  update:patch=>api("rpc/merge_doc",{method:"POST",body:JSON.stringify({c,i,patch})}).then(refresh),
+  set:data=>api("docs",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({coll:c,id:i,data})}).then(refresh),
+  delete:()=>api(q(c,i),{method:"DELETE"}).then(refresh)}}};
+let last="";
+async function refresh(){
+  const r=await fetch(SB_URL+"/rest/v1/docs?select=coll,id,data",{headers:{apikey:SB_KEY}});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const txt=await r.text();if(txt==last)return;last=txt;
+  const rows=JSON.parse(txt);
+  players=rows.filter(x=>x.coll=="spelers").map(x=>({...x.data,id:x.id})).filter(p=>typeof p.naam=="string"&&p.naam&&(p.g=="H"||p.g=="D")).map(p=>({...p,team:p.team in TO?p.team:"A"}));
+  overrides=Object.fromEntries(rows.filter(x=>x.coll=="opstelling").map(x=>[x.id,x.data]));
+  $("msg").textContent="";render();
+}
+render();
+const poll=()=>refresh().catch(()=>{$("msg").textContent="De gegevens konden niet geladen worden. Controleer je internetverbinding; de pagina probeert het zelf opnieuw."});
+poll();
+// shortcut: elke 10 s opnieuw ophalen in plaats van realtime; prima voor een team van 10
+setInterval(()=>{if(!document.hidden)poll()},10000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+}
+</script>
+</body>
+</html>
