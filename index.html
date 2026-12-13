@@ -177,14 +177,7 @@ li.day.is-next{background:var(--tint)}
   <div class="who">
    <label for="me">Ik ben</label>
    <select id="me"></select>
-   <button class="btn ghost" id="showAdd" type="button">Ik sta er nog niet op</button>
   </div>
-  <form id="add" hidden>
-   <input id="naam" placeholder="Je naam" maxlength="40" required aria-label="Je naam" autocomplete="given-name">
-   <select id="g" aria-label="Heer of dame"><option value="D">Dame</option><option value="H">Heer</option></select>
-   <select id="team" aria-label="Team"><option value="A">Team A</option><option value="B">Team B</option><option value="R">Wisselduo</option></select>
-   <button class="btn">Zet mij op de lijst</button>
-  </form>
   <p id="wait" class="wait" role="status"></p>
   <ol id="days"></ol>
  </section>
@@ -280,7 +273,7 @@ function renderMe(){
 
 function renderTeam(){
   const list=sorted();
-  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"}, ${p.team=="R"?"wisselduo":"team "+p.team})"><span class="g" aria-label="${p.team=="R"?"wisselduo":"team "+p.team}">${TN[p.team]}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}" aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst. Zet jezelf erop via "Ik sta er nog niet op".</td></tr>`;
+  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"}, ${p.team=="R"?"wisselduo":"team "+p.team})"><span class="g" aria-label="${p.team=="R"?"wisselduo":"team "+p.team}">${TN[p.team]}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}" aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst.</td></tr>`;
   const p=players.find(x=>x.id==me);
   $("manage").innerHTML=p?`Sta je hier per ongeluk dubbel op? <button class="btn ghost del${armed==p.id?" sure":""}" id="del" data-del="${esc(p.id)}" type="button">${armed==p.id?"Tik nog een keer om "+esc(p.naam)+" te verwijderen":"Verwijder "+esc(p.naam)}</button>`:"";
 }
@@ -310,7 +303,6 @@ document.addEventListener("click",async e=>{
     armed=null;
     try{await db.doc("spelers/"+id).delete();me="";store.set("")}catch(err){$("msg").textContent="Verwijderen is niet gelukt."}
   }
-  else if(b.id=="showAdd"){$("add").hidden=false;$("naam").focus()}
   else if(b.dataset.edit){editing=editing==b.dataset.edit?null:b.dataset.edit;render()}
   else if(b.dataset.set!==undefined&&db){
     const k=b.dataset.set,T=L.out[k],ids=t=>T[t].map(p=>p.id).filter(id=>id!=b.dataset.pid);
@@ -324,14 +316,6 @@ document.addEventListener("click",async e=>{
   }
 });
 $("me").addEventListener("change",e=>{me=e.target.value;store.set(me);armed=null;render()});
-$("add").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const naam=$("naam").value.trim();if(!naam)return;
-  if(!db){$("msg").textContent="Even wachten tot de gegevens geladen zijn.";return}
-  const id=crypto.randomUUID();
-  try{await db.doc("spelers/"+id).set({naam,g:$("g").value,team:$("team").value});me=id;store.set(id);$("naam").value="";$("add").hidden=true;render()}
-  catch(err){$("msg").textContent="Toevoegen is niet gelukt. Controleer je internetverbinding en probeer het opnieuw."}
-});
 
 // Opslag in Supabase: één tabel "docs" met (coll, id, data); zie het setup-script.
 const SB_URL="https://iculwdobjccbfxjjxkxr.supabase.co",SB_KEY="sb_publishable_fiCJdEMUR69sPRJv3gquPg_lQTJB5Mi";
