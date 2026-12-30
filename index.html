@@ -143,15 +143,12 @@ ol,li.day{border-width:2.5px;border-color:var(--line)}
 li.day.is-next{background:var(--tint)}
 .chip{border-width:2px}
 @media(prefers-color-scheme:dark){select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffd60a' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")}}
-.blocks{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:12px;aspect-ratio:1;max-width:360px;justify-self:center;width:100%}
-@media(max-width:760px){.blocks{max-width:220px;justify-self:start;gap:9px}.blocks>*{box-shadow:4px 4px 0 #0e1433}}
-.blocks>*{border:3px solid #0e1433;box-shadow:6px 6px 0 #0e1433;display:grid;place-items:center;font:400 clamp(40px,7vw,64px)/1 "Bebas Neue",sans-serif}
-.blocks .ball{background:#ffd60a;border-radius:50%;grid-column:2/4;grid-row:1/3}
-.blocks .a{background:#fff;color:#0e1433}
-.blocks .b{background:#ff5a8a;color:#0e1433}
-.blocks .x{background:#0e1433;color:#ffd60a;grid-column:1/3;grid-row:3}
-.blocks .a{grid-area:1/1}.blocks .b{grid-area:2/1}.blocks .y{grid-area:3/3}
-.blocks .y{background:#fff8e7;color:#0e1433}
+.bal{position:relative;overflow:hidden;justify-self:center;width:min(100%,340px);aspect-ratio:1;border-radius:50%;background:#ffd60a;color:#0e1433;border:3px solid #0e1433;display:grid;place-content:center;text-align:center;font-weight:700;font-size:20px;line-height:1.2}
+.balwrap{justify-self:center;border-radius:50%;box-shadow:7px 7px 0 #0e1433;width:min(100%,340px)}
+.bal::before,.bal::after{content:"";position:absolute;top:10%;width:80%;height:80%;border:5px solid #fff;border-radius:50%}
+.bal::before{right:84%}.bal::after{left:84%}
+.bal b{font:400 clamp(84px,12vw,150px)/.85 "Bebas Neue",sans-serif}
+@media(max-width:760px){.balwrap{justify-self:start;width:170px;box-shadow:5px 5px 0 #0e1433}.bal{font-size:15px}.bal b{font-size:72px}}
 </style>
 </head>
 <body>
@@ -161,7 +158,7 @@ li.day.is-next{background:var(--tint)}
   <p>Voorjaarscompetitie 2027: vijf speelavonden en drie inhaaldagen. Geef per avond aan of je kunt, dan stelt de pagina een opstelling van twee heren en twee dames voor.</p>
   <div class="next" id="next"></div>
  </div>
- <div class="blocks" aria-hidden="true"><span class="a">H</span><span class="ball"></span><span class="b">D</span><span class="x">2+2</span><span class="y">5</span></div>
+ <div class="balwrap" id="balwrap" hidden><div class="bal" id="bal"></div></div>
 </div></header>
 
 <main class="wrap">
@@ -205,6 +202,11 @@ let db=null,players=[],me=store.get(),overrides={},editing=null;
 const today=new Date();today.setHours(0,0,0,0);
 const next=DATES.find(([d])=>asDate(d)>=today&&DATES.find(x=>x[0]==d)[1]);
 $("next").innerHTML=next?`Eerstvolgende <span class="tag">speeldag ${next[1]}</span><strong>${fmt(next[0],{weekday:"long",day:"numeric",month:"long"})}</strong>`:"<strong>De competitie is voorbij.</strong>";
+if(next){
+  const n=Math.round((asDate(next[0])-today)/864e5);
+  $("balwrap").hidden=false;
+  $("bal").innerHTML=n?`<b>${n}</b><span>${n==1?"dag":"dagen"} tot<br>speeldag ${next[1]}</span>`:`<b>Nu!</b><span>vandaag<br>speeldag ${next[1]}</span>`;
+}
 $("hd").innerHTML="<th>Speler</th>"+DATES.map(([d,n])=>`<th>${n?"Speeldag "+n:"Inhaal"}<b>${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</b></th>`).join("")+"<th>Opgesteld<b>avonden</b></th>";
 
 const sorted=()=>[...players].sort((a,b)=>a.naam.localeCompare(b.naam,"nl"));
