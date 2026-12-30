@@ -210,7 +210,7 @@ const next=DATES.find(([d])=>asDate(d)>=today&&DATES.find(x=>x[0]==d)[1]);
 $("next").innerHTML=next?`Eerstvolgende <span class="tag">speeldag ${next[1]}</span><strong>${fmt(next[0],{weekday:"long",day:"numeric",month:"long"})}</strong>`:"<strong>De competitie is voorbij.</strong>";
 $("hd").innerHTML="<th>Speler</th>"+DATES.map(([d,n])=>`<th>${n?"Speeldag "+n:"Inhaal"}<b>${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</b></th>`).join("")+"<th>Opgesteld<b>avonden</b></th>";
 
-const sorted=()=>[...players].sort((a,b)=>a.g.localeCompare(b.g)||a.naam.localeCompare(b.naam,"nl"));
+const sorted=()=>[...players].sort((a,b)=>a.naam.localeCompare(b.naam,"nl"));
 const RK={ja:0,misschien:1,"":2};
 const rank=(p,k)=>RK[p[k]||""]??3; // 3 = kan niet
 
