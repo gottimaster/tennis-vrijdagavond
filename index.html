@@ -62,9 +62,7 @@ li.day.is-next{background:var(--tint);margin-inline:-20px;padding-inline:20px;bo
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .meta .lbl{font-weight:600}
 .meta .kind{font-size:14px;color:var(--soft)}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 20px;margin-top:8px;font-size:14px}
-.tm{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.tm .t{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--clay);color:#fff;font-weight:800;font-size:12px;margin-inline-end:4px}
+.tm{margin-top:8px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .chip{border-radius:999px;padding:1px 9px;background:var(--panel);border:1.5px solid var(--line)}
 .chip.ja{background:var(--ball);border-color:var(--ball);color:var(--ball-ink)}
 .chip.open{border-style:dashed;color:var(--soft)}
@@ -124,7 +122,7 @@ footer{color:var(--soft);font-size:13px;padding-block:32px 40px}
 @media(prefers-reduced-motion:no-preference){.seg button,.cell,.slot{transition:background-color .18s cubic-bezier(.16,1,.3,1),color .18s}}
 </style>
 <style>/* design: Matchday */
-.btn,.btn:hover,.is-next .date,.tm .t,.pick button[aria-pressed=true]{color:var(--on)}
+.btn,.btn:hover,.is-next .date,.pick button[aria-pressed=true]{color:var(--on)}
 .is-next .date span{color:var(--on);opacity:.8}.pick button{font-family:inherit}
 .btn.ghost,.btn.ghost:hover{color:var(--ink)}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230e1433' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")}
@@ -162,10 +160,10 @@ li.day.is-next{background:var(--tint)}
 <header><div class="wrap">
  <div>
   <h1>Vrijdagavond gemengd</h1>
-  <p>Voorjaarscompetitie 2027 met twee teams: vijf speelavonden en drie inhaaldagen. Geef per avond aan of je kunt, dan stelt de pagina per team een opstelling van twee heren en twee dames voor.</p>
+  <p>Voorjaarscompetitie 2027: vijf speelavonden en drie inhaaldagen. Geef per avond aan of je kunt, dan stelt de pagina een opstelling van twee heren en twee dames voor.</p>
   <div class="next" id="next"></div>
  </div>
- <div class="blocks" aria-hidden="true"><span class="a">A</span><span class="ball"></span><span class="b">B</span><span class="x">2+2</span><span class="y">5</span></div>
+ <div class="blocks" aria-hidden="true"><span class="a">H</span><span class="ball"></span><span class="b">D</span><span class="x">2+2</span><span class="y">5</span></div>
 </div></header>
 
 <main class="wrap">
@@ -173,7 +171,7 @@ li.day.is-next{background:var(--tint)}
 
  <section aria-labelledby="h-mij">
   <h2 id="h-mij">Wanneer kun jij?</h2>
-  <p class="lead">Kies je naam en tik per avond aan of je kunt. Het wordt meteen opgeslagen voor iedereen. Zodra iedereen alle speelavonden heeft ingevuld, verschijnt per avond de voorgestelde opstelling: geel kan zeker, gestippeld is misschien. Het wisselduo Anouk en Mariska speelt samen en wisselt per avond van team; het andere team krijgt dan Michelle en Lotje. Bij de heren valt per team steeds een ander uit.</p>
+  <p class="lead">Kies je naam en tik per avond aan of je kunt. Het wordt meteen opgeslagen voor iedereen. Zodra iedereen alle speelavonden heeft ingevuld, verschijnt per avond de voorgestelde opstelling: geel kan zeker, gestippeld is misschien. Per avond rusten één heer en één dame; wie het minst heeft gespeeld, gaat voor.</p>
   <div class="who">
    <label for="me">Ik ben</label>
    <select id="me"></select>
@@ -213,41 +211,30 @@ const next=DATES.find(([d])=>asDate(d)>=today&&DATES.find(x=>x[0]==d)[1]);
 $("next").innerHTML=next?`Eerstvolgende <span class="tag">speeldag ${next[1]}</span><strong>${fmt(next[0],{weekday:"long",day:"numeric",month:"long"})}</strong>`:"<strong>De competitie is voorbij.</strong>";
 $("hd").innerHTML="<th>Speler</th>"+DATES.map(([d,n])=>`<th>${n?"Speeldag "+n:"Inhaal"}<b>${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</b></th>`).join("")+"<th>Opgesteld<b>avonden</b></th>";
 
-const TO={A:0,B:1,R:2},TN={A:"A",B:"B",R:"W"};
-const sorted=()=>[...players].sort((a,b)=>TO[a.team]-TO[b.team]||a.g.localeCompare(b.g)||a.naam.localeCompare(b.naam,"nl"));
+const sorted=()=>[...players].sort((a,b)=>a.g.localeCompare(b.g)||a.naam.localeCompare(b.naam,"nl"));
 const RK={ja:0,misschien:1,"":2};
 const rank=(p,k)=>RK[p[k]||""]??3; // 3 = kan niet
 
-// Per speelavond, in volgorde: het wisselduo (team R) gaat samen naar het team dat het duo het minst had,
-// daarna vult elk team aan tot 2H+2D, eerst met eigen spelers, dan met de rest; wie kan en minst gespeeld heeft gaat voor.
+// Per speelavond, in volgorde: 2 heren en 2 dames; wie zeker kan gaat voor, daarna wie het minst gespeeld heeft.
 function lineups(){
-  const played={},pairN={A:0,B:0},out={};
+  const played={},out={};
   for(const[d,n] of DATES){
     if(!n)continue;
-    const k=key(d),T={A:[],B:[]},used=new Set(),pair=players.filter(p=>p.team=="R");
-    const ov=overrides[k];
-    if(ov){for(const t of ["A","B"])T[t]=(Array.isArray(ov[t])?ov[t]:[]).map(id=>players.find(p=>p.id==id)).filter(Boolean);T.manual=true}
-    else{
-    const ok=p=>rank(p,k)<3&&!used.has(p.id);
-    const take=(t,l)=>l.forEach(p=>{T[t].push(p);used.add(p.id)});
-    if(pair.length==2&&pair.every(ok)){const t=pairN.A<=pairN.B?"A":"B";take(t,pair);pairN[t]++}
-    for(const home of [true,false])for(const g of ["D","H"])for(const t of ["A","B"]){
-      const need=2-T[t].filter(p=>p.g==g).length;
-      if(need>0)take(t,players.filter(p=>p.g==g&&ok(p)&&(!home||p.team==t)).sort((a,b)=>rank(a,k)-rank(b,k)||(played[a.id]||0)-(played[b.id]||0)||a.naam.localeCompare(b.naam,"nl")).slice(0,need));
-    }}
-    // het duo telt ook mee als de opstelling met de hand is aangepast, zodat de wissel daarna klopt
-    for(const t of ["A","B"])if(ov&&pair.length==2&&pair.every(p=>T[t].includes(p)))pairN[t]++;
-    T.A.concat(T.B).forEach(p=>played[p.id]=(played[p.id]||0)+1);
-    out[k]=T;
+    const k=key(d),ov=overrides[k];
+    const list=ov?ov.S.map(id=>players.find(p=>p.id==id)).filter(Boolean)
+      :["H","D"].flatMap(g=>players.filter(p=>p.g==g&&rank(p,k)<3).sort((a,b)=>rank(a,k)-rank(b,k)||(played[a.id]||0)-(played[b.id]||0)||a.naam.localeCompare(b.naam,"nl")).slice(0,2));
+    list.forEach(p=>played[p.id]=(played[p.id]||0)+1);
+    out[k]={list,manual:!!ov};
   }
   return{out,played};
 }
 let L={out:{},played:{}};
-function teamLine(t,list,k){
+function teamLine(list,k){
   const s=[...list].sort((a,b)=>b.g.localeCompare(a.g)||a.naam.localeCompare(b.naam,"nl"));
   const h=2-s.filter(p=>p.g=="H").length,v=2-s.filter(p=>p.g=="D").length;
   const miss=[h>0?h+(h>1?" heren":" heer"):"",v>0?v+(v>1?" dames":" dame"):""].filter(Boolean);
-  const over=[h<0?-h+(h<-1?" heren":" heer"):"",v<0?-v+(v<-1?" dames":" dame"):""].filter(Boolean);  return `<div class="tm"><span class="t" aria-label="Team ${t}">${t}</span>${s.map(p=>{const r=rank(p,k);return `<span class="chip${r==0?" ja":" open"}" title="${esc(p.naam)}: ${LBL[p[k]||""]}">${esc(p.naam)}${r==0?"":" ?"}</span>`}).join("")}${miss.length?`<span class="chip miss">mist ${miss.join(" en ")}</span>`:""}${over.length?`<span class="chip miss">${over.join(" en ")} te veel</span>`:""}</div>`;
+  const over=[h<0?-h+(h<-1?" heren":" heer"):"",v<0?-v+(v<-1?" dames":" dame"):""].filter(Boolean);
+  return `<div class="tm">${s.map(p=>{const r=rank(p,k);return `<span class="chip${r==0?" ja":" open"}" title="${esc(p.naam)}: ${LBL[p[k]||""]}">${esc(p.naam)}${r==0?"":" ?"}</span>`}).join("")}${miss.length?`<span class="chip miss">mist ${miss.join(" en ")}</span>`:""}${over.length?`<span class="chip miss">${over.join(" en ")} te veel</span>`:""}</div>`;
 }
 
 function renderMe(){
@@ -262,10 +249,10 @@ function renderMe(){
     return `<li class="day${n?"":" inh"}${next&&next[0]==d?" is-next":""}">
      <div class="date"><span>${fmt(d,{weekday:"short"})}</span><b>${asDate(d).getDate()}</b><span>${fmt(d,{month:"short"})}</span></div>
      <div><div class="meta"><span class="lbl">${n?"Speeldag "+n:"Inhaaldag"}</span><span class="kind">${nice}</span></div>
-      ${T?`<div class="teams">${teamLine("A",T.A,key(d))}${teamLine("B",T.B,key(d))}</div>`:`<div class="inhtxt">${n?"De opstelling volgt zodra iedereen alle speelavonden heeft ingevuld.":"Alleen als een wedstrijd wordt verplaatst."}</div>`}
+      ${T?teamLine(T.list,key(d)):`<div class="inhtxt">${n?"De opstelling volgt zodra iedereen alle speelavonden heeft ingevuld.":"Alleen als een wedstrijd wordt verplaatst."}</div>`}
       ${no.length?`<div class="inhtxt">Kan niet: ${no.join(", ")}</div>`:""}
       ${T?`<div class="acts">${T.manual?`<span class="badge">Aangepast</span>`:""}<button type="button" class="btn ghost" data-edit="${key(d)}" id="ed-${key(d)}" aria-expanded="${editing==key(d)}">${editing==key(d)?"Klaar":"Opstelling aanpassen"}</button>${T.manual?`<button type="button" class="btn ghost" data-reset="${key(d)}" id="rs-${key(d)}">Terug naar voorstel</button>`:""}</div>`:""}
-      ${T&&editing==key(d)?`<div class="edit">${sorted().map(x=>{const cur=T.A.includes(x)?"A":T.B.includes(x)?"B":"";return `<div><span>${esc(x.naam)} <small>${x.g=="H"?"heer":"dame"} · ${LBL[x[key(d)]||""]}</small></span><span class="pick" role="group" aria-label="${esc(x.naam)} speelt in">${[["A","A"],["B","B"],["","Niet"]].map(([t,l])=>`<button type="button" class="${t?"":"off"}" data-set="${key(d)}" data-pid="${esc(x.id)}" data-t="${t}" aria-pressed="${cur==t}" id="e-${key(d)}-${esc(x.id)}-${t||"x"}">${l}</button>`).join("")}</span></div>`}).join("")}</div>`:""}
+      ${T&&editing==key(d)?`<div class="edit">${sorted().map(x=>{const cur=T.list.includes(x)?"S":"";return `<div><span>${esc(x.naam)} <small>${x.g=="H"?"heer":"dame"} · ${LBL[x[key(d)]||""]}</small></span><span class="pick" role="group" aria-label="Opstelling ${esc(x.naam)}">${[["S","Speelt"],["","Rust"]].map(([t,l])=>`<button type="button" class="${t?"":"off"}" data-set="${key(d)}" data-pid="${esc(x.id)}" data-t="${t}" aria-pressed="${cur==t}" id="e-${key(d)}-${esc(x.id)}-${t||"x"}">${l}</button>`).join("")}</span></div>`}).join("")}</div>`:""}
      </div>
      <div class="seg" role="group" aria-label="${p?"Jouw antwoord voor "+nice:"Kies eerst je naam"}"${p?"":' aria-disabled="true"'}>${OPTS.map(o=>`<button type="button" class="${o}" data-me="${key(d)}" data-v="${o}" aria-pressed="${cur==o}" aria-label="${LBL[o]}" title="${LBL[o]}" id="s-${key(d)}-${o}"${p?"":" disabled"}>${icon(o)}</button>`).join("")}</div>
     </li>`}).join("");
@@ -273,7 +260,7 @@ function renderMe(){
 
 function renderTeam(){
   const list=sorted();
-  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"}, ${p.team=="R"?"wisselduo":"team "+p.team})"><span class="g" aria-label="${p.team=="R"?"wisselduo":"team "+p.team}">${TN[p.team]}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}" aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst.</td></tr>`;
+  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"})"><span class="g" aria-label="${p.g=="H"?"heer":"dame"}">${p.g}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}" aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst.</td></tr>`;
   const p=players.find(x=>x.id==me);
   $("manage").innerHTML=p?`Sta je hier per ongeluk dubbel op? <button class="btn ghost del${armed==p.id?" sure":""}" id="del" data-del="${esc(p.id)}" type="button">${armed==p.id?"Tik nog een keer om "+esc(p.naam)+" te verwijderen":"Verwijder "+esc(p.naam)}</button>`:"";
 }
@@ -305,8 +292,8 @@ document.addEventListener("click",async e=>{
   }
   else if(b.dataset.edit){editing=editing==b.dataset.edit?null:b.dataset.edit;render()}
   else if(b.dataset.set!==undefined&&db){
-    const k=b.dataset.set,T=L.out[k],ids=t=>T[t].map(p=>p.id).filter(id=>id!=b.dataset.pid);
-    const nv={A:ids("A"),B:ids("B")};if(b.dataset.t)nv[b.dataset.t].push(b.dataset.pid);
+    const k=b.dataset.set,nv={S:L.out[k].list.map(p=>p.id).filter(id=>id!=b.dataset.pid)};
+    if(b.dataset.t)nv.S.push(b.dataset.pid);
     const old=overrides[k];overrides[k]=nv;render();
     try{await db.doc("opstelling/"+k).set(nv)}catch(err){if(old)overrides[k]=old;else delete overrides[k];render();$("msg").textContent="Opstelling opslaan is niet gelukt. Probeer het opnieuw."}
   }
@@ -332,14 +319,14 @@ async function refresh(){
   if(!r.ok)throw new Error("HTTP "+r.status);
   const txt=await r.text();if(txt==last)return;last=txt;
   const rows=JSON.parse(txt);
-  players=rows.filter(x=>x.coll=="spelers").map(x=>({...x.data,id:x.id})).filter(p=>typeof p.naam=="string"&&p.naam&&(p.g=="H"||p.g=="D")).map(p=>({...p,team:p.team in TO?p.team:"A"}));
-  overrides=Object.fromEntries(rows.filter(x=>x.coll=="opstelling").map(x=>[x.id,x.data]));
+  players=rows.filter(x=>x.coll=="spelers").map(x=>({...x.data,id:x.id})).filter(p=>typeof p.naam=="string"&&p.naam&&(p.g=="H"||p.g=="D")&&p.team!="B"); // het vroegere team B staat nog in de database maar doet niet mee
+  overrides=Object.fromEntries(rows.filter(x=>x.coll=="opstelling"&&Array.isArray(x.data.S)).map(x=>[x.id,x.data]));
   $("msg").textContent="";render();
 }
 render();
 const poll=()=>refresh().catch(()=>{$("msg").textContent="De gegevens konden niet geladen worden. Controleer je internetverbinding; de pagina probeert het zelf opnieuw."});
 poll();
-// shortcut: elke 10 s opnieuw ophalen in plaats van realtime; prima voor een team van 10
+// shortcut: elke 10 s opnieuw ophalen in plaats van realtime; prima voor één klein team
 setInterval(()=>{if(!document.hidden)poll()},10000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 }
