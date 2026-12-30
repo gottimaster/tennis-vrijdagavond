@@ -108,9 +108,6 @@ tbody th{font-weight:500}
 .cell svg.i{width:16px;height:16px}
 .g{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;margin-inline-end:8px;background:var(--tint);color:var(--clay)}
 .empty{padding:28px 16px;color:var(--soft);white-space:normal;text-align:start}
-.manage{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;color:var(--soft);font-size:14px}
-.btn.del{height:40px;font-size:14px}
-.btn.del.sure{border-color:var(--no);color:var(--no)}
 main{padding-bottom:40px}
 
 @media(max-width:760px){
@@ -188,7 +185,6 @@ li.day.is-next{background:var(--tint)}
    <thead><tr id="hd"></tr></thead>
    <tbody id="bd"></tbody>
   </table></div>
-  <div class="manage" id="manage"></div>
  </section>
 </main>
 
@@ -204,7 +200,7 @@ const fmt=(d,o)=>asDate(d).toLocaleDateString("nl-NL",o);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const store={get(){try{return localStorage.getItem("tennis-me")||""}catch(e){return""}},set(v){try{localStorage.setItem("tennis-me",v)}catch(e){}}};
-let db=null,players=[],me=store.get(),armed=null,overrides={},editing=null;
+let db=null,players=[],me=store.get(),overrides={},editing=null;
 
 const today=new Date();today.setHours(0,0,0,0);
 const next=DATES.find(([d])=>asDate(d)>=today&&DATES.find(x=>x[0]==d)[1]);
@@ -261,8 +257,6 @@ function renderMe(){
 function renderTeam(){
   const list=sorted();
   $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"})"><span class="g" aria-label="${p.g=="H"?"heer":"dame"}">${p.g}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}"${p.id==me?"":" disabled"} aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst.</td></tr>`;
-  const p=players.find(x=>x.id==me);
-  $("manage").innerHTML=p?`Sta je hier per ongeluk dubbel op? <button class="btn ghost del${armed==p.id?" sure":""}" id="del" data-del="${esc(p.id)}" type="button">${armed==p.id?"Tik nog een keer om "+esc(p.naam)+" te verwijderen":"Verwijder "+esc(p.naam)}</button>`:"";
 }
 
 function render(){
@@ -284,12 +278,6 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.me){const p=players.find(x=>x.id==me);if(p)save(p.id,b.dataset.me,(p[b.dataset.me]||"")==b.dataset.v?"":b.dataset.v)}
   else if(b.dataset.d){const p=players.find(x=>x.id==b.dataset.p),c=["",...OPTS];if(p)save(p.id,b.dataset.d,c[(c.indexOf(p[b.dataset.d]||"")+1)%c.length])}
-  else if(b.dataset.del){
-    const id=b.dataset.del;
-    if(armed!=id){armed=id;render();setTimeout(()=>{if(armed==id){armed=null;render()}},5000);return}
-    armed=null;
-    try{await db.doc("spelers/"+id).delete();me="";store.set("")}catch(err){$("msg").textContent="Verwijderen is niet gelukt."}
-  }
   else if(b.dataset.edit){editing=editing==b.dataset.edit?null:b.dataset.edit;render()}
   else if(b.dataset.set!==undefined&&db){
     const k=b.dataset.set,nv={S:L.out[k].list.map(p=>p.id).filter(id=>id!=b.dataset.pid)};
@@ -302,7 +290,7 @@ document.addEventListener("click",async e=>{
     try{await db.doc("opstelling/"+k).delete()}catch(err){overrides[k]=old;render();$("msg").textContent="Terugzetten is niet gelukt."}
   }
 });
-$("me").addEventListener("change",e=>{me=e.target.value;store.set(me);armed=null;render()});
+$("me").addEventListener("change",e=>{me=e.target.value;store.set(me);render()});
 
 // Opslag in Supabase: één tabel "docs" met (coll, id, data); zie het setup-script.
 const SB_URL="https://iculwdobjccbfxjjxkxr.supabase.co",SB_KEY="sb_publishable_fiCJdEMUR69sPRJv3gquPg_lQTJB5Mi";
