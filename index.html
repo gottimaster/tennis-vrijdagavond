@@ -100,7 +100,8 @@ thead th b{display:block;color:var(--ink);font-size:15px}
 th:first-child{text-align:start;position:sticky;left:0;background:var(--panel);z-index:1;padding-inline:16px 10px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 tbody th{font-weight:500}
 .cell{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;display:inline-grid;place-items:center;cursor:pointer;color:var(--soft)}
-.cell:hover{border-color:var(--soft)}
+.cell:enabled:hover{border-color:var(--soft)}
+.cell:disabled{cursor:default}
 .cell.ja{background:var(--ok);border-color:var(--ok);color:#fff}
 .cell.misschien{border-color:var(--may);color:var(--may)}
 .cell.nee{border-color:var(--no);color:var(--no)}
@@ -182,7 +183,7 @@ li.day.is-next{background:var(--tint)}
 
  <section aria-labelledby="h-team">
   <h2 id="h-team">Het hele team</h2>
-  <p class="lead">Invullen voor een ander? Tik op een vakje; elke tik zet het een stap verder. De laatste kolom telt op hoeveel speelavonden iemand in de voorgestelde opstelling staat.</p>
+  <p class="lead">Je eigen rij kun je ook hier aanpassen: kies bovenaan je naam en tik op een vakje; elke tik zet het een stap verder. De laatste kolom telt op hoeveel speelavonden iemand in de voorgestelde opstelling staat.</p>
   <div class="scroll"><table>
    <thead><tr id="hd"></tr></thead>
    <tbody id="bd"></tbody>
@@ -259,7 +260,7 @@ function renderMe(){
 
 function renderTeam(){
   const list=sorted();
-  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"})"><span class="g" aria-label="${p.g=="H"?"heer":"dame"}">${p.g}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}" aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst.</td></tr>`;
+  $("bd").innerHTML=list.length?list.map(p=>`<tr><th title="${esc(p.naam)} (${p.g=="H"?"heer":"dame"})"><span class="g" aria-label="${p.g=="H"?"heer":"dame"}">${p.g}</span>${esc(p.naam)}</th>`+DATES.map(([d])=>{const v=p[key(d)]||"";return `<td><button class="cell ${v}" id="c-${esc(p.id)}-${key(d)}" data-p="${esc(p.id)}" data-d="${key(d)}"${p.id==me?"":" disabled"} aria-label="${esc(p.naam)}, ${fmt(d,{day:"numeric",month:"long"})}: ${LBL[v]}">${icon(v)}</button></td>`}).join("")+`<td><b>${L.done?L.played[p.id]||0:"–"}</b></td></tr>`).join(""):`<tr><td class="empty" colspan="${DATES.length+2}">Nog niemand op de lijst.</td></tr>`;
   const p=players.find(x=>x.id==me);
   $("manage").innerHTML=p?`Sta je hier per ongeluk dubbel op? <button class="btn ghost del${armed==p.id?" sure":""}" id="del" data-del="${esc(p.id)}" type="button">${armed==p.id?"Tik nog een keer om "+esc(p.naam)+" te verwijderen":"Verwijder "+esc(p.naam)}</button>`:"";
 }
